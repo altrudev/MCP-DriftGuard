@@ -1,5 +1,6 @@
 # Unreleased — core split
 
+- Added `mcpdrift frequency`: frequency signatures, fixed versioned cores, ghost detection, candidate cores and baseline drift by trait (FREQUENCY.md).
 - Separated the standalone verifier from optional components. The Android approval app (Frequency Guardian), Rust approval broker, deployment units, production monitor, desktop notifications and their docs moved to the [DriftGuard-Mobile](https://github.com/altrudev/DriftGuard-Mobile) repository, unchanged.
 - Moved dated run evidence (`evidence/`) to the `evidence-archive` branch.
 - Removed Guardian, Rust and monitor steps from CI, the conformance suite and the audit runner.

@@ -40,6 +40,8 @@ func run(args []string) int {
 		return diffCmd(args[1:])
 	case "keygen":
 		return keygen(args[1:])
+	case "frequency":
+		return frequencyCmd(args[1:])
 	case "version", "--version", "-v":
 		fmt.Println("mcpdrift", version)
 		return 0
@@ -185,7 +187,7 @@ func parseOneEndpoint(fs *flag.FlagSet, args []string) error {
 func failProbe(err error) int      { return fail(err, 3) }
 func fail(err error, code int) int { fmt.Fprintln(os.Stderr, "mcpdrift:", err); return code }
 func usage() {
-	fmt.Fprintln(os.Stderr, "Usage: mcpdrift <serve|inspect|baseline|verify|diff|keygen|version> [options]")
+	fmt.Fprintln(os.Stderr, "Usage: mcpdrift <serve|inspect|baseline|verify|diff|frequency|keygen|version> [options]")
 }
 
 func inspectTarget(endpoint, executable, argsJSON string) (canonical.Snapshot, error) {

@@ -199,6 +199,15 @@ continuous or CI verification
 PASS / REVIEW / FAIL
 ```
 
+## Frequency signatures
+
+`mcpdrift frequency` turns each snapshot into a signature of what its tools do (read, write, run code, reach the network, export data…) and places it against fixed, versioned standards called cores. It reports servers that sit at the edge of a band or between two (ghosts), servers that fit no core, and servers that gained a high-risk trait since their baseline. See [FREQUENCY.md](FREQUENCY.md).
+
+```sh
+mcpdrift frequency current.json other.json
+mcpdrift frequency --baseline mcpdrift.baseline.json current.json
+```
+
 ## Trust boundary
 
 DriftGuard observes the externally visible MCP surface. It does **not** claim that an unchanged external surface proves an unchanged binary, source tree, dependency graph, container image, or backend implementation.
